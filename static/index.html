@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Competence Standards Builder</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">CS</div>
+        <div>
+          <h1>Competence Standards Builder</h1>
+          <p>
+            Enter course information, generate a first draft of competence standards, then refine it using
+            the prompt questions before downloading Word versions for review.
+          </p>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="input-panel" aria-labelledby="input-heading">
+          <div class="panel-heading">
+            <p class="step-label">Course information</p>
+            <h2 id="input-heading">Build from your assessment context</h2>
+          </div>
+
+          <form id="course-form" class="course-form">
+            <label class="field">
+              <span>Course or programme name</span>
+              <input id="course-name" name="courseName" type="text" placeholder="e.g. MSc Engineering Biology" />
+            </label>
+
+            <label class="field">
+              <span>Study level</span>
+              <select id="study-level" name="level">
+                <option value="UG">UG</option>
+                <option value="PGT" selected>PGT</option>
+                <option value="PGR">PGR</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Assessments, learning outcomes or teaching modules</span>
+              <textarea
+                id="course-info"
+                name="information"
+                rows="11"
+                placeholder="Paste summative assessments, learning outcomes, module descriptions or course handbook text."
+              ></textarea>
+            </label>
+
+            <label class="upload-box" for="upload-file">
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5" />
+                  <path d="M5 15v3.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V15" />
+                </svg>
+              </span>
+              <span>
+                <strong>Upload supporting text</strong>
+                <small>Accepts .txt, .md, .csv and .docx files.</small>
+              </span>
+              <input id="upload-file" type="file" accept=".txt,.md,.csv,.docx" />
+            </label>
+            <p id="upload-status" class="status-line" role="status"></p>
+
+            <button class="primary-action" type="submit">
+              <span>Generate V1 standards</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="reference-lens">
+            <h3>Template lens</h3>
+            <ul id="guidance-list"></ul>
+          </div>
+        </section>
+
+        <section class="output-panel" aria-labelledby="output-heading">
+          <div class="output-topline">
+            <div>
+              <p class="step-label">Generated standards</p>
+              <h2 id="output-heading">Draft, refine, download</h2>
+            </div>
+            <div class="download-actions">
+              <button id="download-v1" class="secondary-action" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+                  <path d="M5 21h14" />
+                </svg>
+                V1 Word
+              </button>
+              <button id="download-v2" class="secondary-action strong" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+                  <path d="M5 21h14" />
+                </svg>
+                V2 Word
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-grid">
+            <article class="stage-card">
+              <div class="stage-title">
+                <span class="stage-number">1</span>
+                <h3>V1 competence standards</h3>
+              </div>
+              <div id="v1-output" class="standards-list empty-state">
+                Add course information and generate an initial set of 3-4 standards.
+              </div>
+            </article>
+
+            <aside class="descriptor-card">
+              <h3>Descriptors</h3>
+              <div id="descriptor-list" class="descriptor-list"></div>
+            </aside>
+
+            <article class="stage-card prompt-card">
+              <div class="stage-title">
+                <span class="stage-number">2</span>
+                <h3>Refinement prompts</h3>
+              </div>
+
+              <label class="field compact">
+                <span>What 'meta' knowledge is the student required to demonstrate?</span>
+                <textarea id="meta-knowledge" rows="3"></textarea>
+              </label>
+              <label class="field compact">
+                <span>What academic skill is actually being assessed?</span>
+                <textarea id="academic-skill" rows="3" placeholder="For example, writing or speaking."></textarea>
+              </label>
+              <label class="field compact">
+                <span>What disciplinary application of that knowledge is being judged?</span>
+                <textarea id="disciplinary-application" rows="3"></textarea>
+              </label>
+
+              <button id="generate-v2" class="primary-action compact-action" disabled>
+                Generate V2 standards
+              </button>
+            </article>
+
+            <article class="stage-card">
+              <div class="stage-title">
+                <span class="stage-number">3</span>
+                <h3>V2 competence standards</h3>
+              </div>
+              <div id="v2-output" class="standards-list empty-state">
+                Answer the prompts to create a refined version aligned to the descriptors.
+              </div>
+            </article>
+          </div>
+
+          <footer class="resource-strip">
+            <div>
+              <h3>Further support</h3>
+              <p>
+                Use the resources below as reference points, and contact
+                <a href="mailto:contact@ctl.ox.ac.uk">contact@ctl.ox.ac.uk</a>
+                to discuss competence standards and course or assessment design.
+              </p>
+            </div>
+            <div id="resource-list" class="resource-list"></div>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
